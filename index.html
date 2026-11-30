@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduEletivas — Gerenciamento e Apresentação de Eletivas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <span>Edu<strong>Eletivas</strong></span>
+        </div>
+        <button id="menu-toggle" class="icon-btn" aria-label="Abrir Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <span>Edu<strong>Eletivas</strong></span>
+            </div>
+            <button id="menu-close" class="icon-btn mobile-only" aria-label="Fechar Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="user-profile-card">
+            <div class="avatar">AL</div>
+            <div class="user-info">
+                <span class="user-name" id="current-user-name">Ana Luísa Silva</span>
+                <span class="user-role" id="current-user-role">Estudante • 2º Ano B</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <button class="nav-item active" data-tab="catalogo">
+                <i class="fa-solid fa-compass"></i>
+                <span>Catálogo & Inscrições</span>
+            </button>
+            <button class="nav-item" data-tab="minhas-eletivas">
+                <i class="fa-solid fa-bookmark"></i>
+                <span>Minhas Inscrições</span>
+                <span class="badge" id="badge-inscricoes">0</span>
+            </button>
+            <button class="nav-item" data-tab="informacoes">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Informações & Regras</span>
+            </button>
+            <button class="nav-item" data-tab="gerenciamento">
+                <i class="fa-solid fa-sliders"></i>
+                <span>Gerenciamento</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="semester-tag">
+                <i class="fa-regular fa-calendar"></i> Semestre 2026.2
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay for Mobile Sidebar -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="page-title">
+                <h1 id="view-title">Catálogo de Eletivas</h1>
+                <p id="view-subtitle">Explore as disciplinas disponíveis e garanta sua vaga para o semestre.</p>
+            </div>
+            <div class="topbar-actions">
+                <div class="stat-pill">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Total: <strong id="stat-total">0</strong> eletivas</span>
+                </div>
+                <div class="stat-pill highlight">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Vagas livres: <strong id="stat-vagas">0</strong></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- TAB 1: Catálogo & Consulta -->
+        <section id="tab-catalogo" class="tab-content active">
+            <div class="filters-bar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Buscar por título, professor ou palavra-chave...">
+                </div>
+                <div class="filter-group">
+                    <select id="filter-area" class="custom-select">
+                        <option value="todas">Todas as Áreas</option>
+                        <option value="Tecnologia">Tecnologia & Inovação</option>
+                        <option value="Ciências">Ciências da Natureza</option>
+                        <option value="Humanas">Ciências Humanas</option>
+                        <option value="Artes">Artes & Cultura</option>
+                        <option value="Linguagens">Linguagens & Comunicação</option>
+                    </select>
+                    <select id="filter-turno" class="custom-select">
+                        <option value="todos">Todos os Horários</option>
+                        <option value="Terça-feira • 14h00">Terça-feira • 14h00</option>
+                        <option value="Quinta-feira • 14h00">Quinta-feira • 14h00</option>
+                        <option value="Sexta-feira • 10h20">Sexta-feira • 10h20</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="eletivas-grid" class="cards-grid">
+                <!-- Cards injetados via JS -->
+            </div>
+        </section>
+
+        <!-- TAB 2: Minhas Inscrições -->
+        <section id="tab-minhas-eletivas" class="tab-content">
+            <div class="info-banner">
+                <i class="fa-solid fa-circle-check"></i>
+                <div>
+                    <strong>Status da Matrícula:</strong> Você pode se inscrever em até <strong>2 disciplinas eletivas</strong> por semestre.
+                </div>
+            </div>
+            <div id="minhas-grid" class="cards-grid">
+                <!-- Inscrições injetadas via JS -->
+            </div>
+        </section>
+
+        <!-- TAB 3: Informações & Cronograma -->
+        <section id="tab-informacoes" class="tab-content">
+            <div class="info-layout">
+                <div class="panel">
+                    <h2><i class="fa-solid fa-book-open"></i> Como Funcionam as Eletivas?</h2>
+                    <p>As disciplinas eletivas fazem parte do itinerário formativo diversificado, permitindo que você aprofunde conhecimentos em áreas de seu interesse pessoal, acadêmico ou profissional.</p>
+                    <ul class="rules-list">
+                        <li><i class="fa-solid fa-check"></i> Cada estudante deve cursar no mínimo 1 e no máximo 2 eletivas por semestre.</li>
+                        <li><i class="fa-solid fa-check"></i> As vagas são preenchidas por ordem de inscrição online no sistema.</li>
+                        <li><i class="fa-solid fa-check"></i> A frequência mínima exigida para certificação semestral é de 75%.</li>
+                        <li><i class="fa-solid fa-check"></i> Ao final do semestre, ocorre a <strong>Feira das Eletivas</strong> com apresentação dos projetos desenvolvidos.</li>
+                    </ul>
+                </div>
+
+                <div class="panel">
+                    <h2><i class="fa-regular fa-calendar-check"></i> Cronograma Oficial</h2>
+                    <div class="timeline">
+                        <div class="timeline-item done">
+                            <span class="date">01 a 05 de Dezembro</span>
+                            <h4>Divulgação do Catálogo</h4>
+                            <p>Publicação das ementas, professores responsáveis e horários.</p>
+                        </div>
+                        <div class="timeline-item current">
+                            <span class="date">06 a 12 de Dezembro</span>
+                            <h4>Período de Inscrições Online</h4>
+                            <p>Abertura do sistema para escolha e confirmação de vagas.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="date">15 de Dezembro</span>
+                            <h4>Divulgação das Turmas Confirmadas</h4>
+                            <p>Listagem final de estudantes por sala e laboratório.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="date">Fevereiro de 2027</span>
+                            <h4>Início das Aulas</h4>
+                            <p>Primeiro encontro presencial das eletivas do semestre.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: Gerenciamento (Coordenação/Professores) -->
+        <section id="tab-gerenciamento" class="tab-content">
+            <div class="admin-grid">
+                <!-- Formulário de Cadastro/Edição -->
+                <div class="panel form-panel">
+                    <h2 id="form-title"><i class="fa-solid fa-plus-circle"></i> Cadastrar Nova Eletiva</h2>
+                    <form id="eletiva-form">
+                        <input type="hidden" id="edit-id">
+                        <div class="form-group">
+                            <label for="titulo">Título da Eletiva *</label>
+                            <input type="text" id="titulo" required placeholder="Ex: Robótica e Automação">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="area">Área do Conhecimento *</label>
+                                <select id="area" required>
+                                    <option value="Tecnologia">Tecnologia</option>
+                                    <option value="Ciências">Ciências</option>
+                                    <option value="Humanas">Humanas</option>
+                                    <option value="Artes">Artes</option>
+                                    <option value="Linguagens">Linguagens</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="vagas">Total de Vagas *</label>
+                                <input type="number" id="vagas" min="5" max="100" value="30" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="professor">Professor(a) Responsável *</label>
+                                <input type="text" id="professor" required placeholder="Ex: Prof. Carlos Mendes">
+                            </div>
+                            <div class="form-group">
+                                <label for="horario">Dia e Horário *</label>
+                                <select id="horario" required>
+                                    <option value="Terça-feira • 14h00">Terça-feira • 14h00</option>
+                                    <option value="Quinta-feira • 14h00">Quinta-feira • 14h00</option>
+                                    <option value="Sexta-feira • 10h20">Sexta-feira • 10h20</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="sala">Local / Sala *</label>
+                            <input type="text" id="sala" required placeholder="Ex: Laboratório de Informática 02">
+                        </div>
+                        <div class="form-group">
+                            <label for="descricao">Ementa Resumida *</label>
+                            <textarea id="descricao" rows="3" required placeholder="Descreva os objetivos e atividades práticas da eletiva..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="btn-save">
+                                <i class="fa-solid fa-floppy-disk"></i> Salvar Eletiva
+                            </button>
+                            <button type="button" class="btn btn-secondary hidden" id="btn-cancel-edit">
+                                Cancelar Edição
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tabela de Gerenciamento -->
+                <div class="panel table-panel">
+                    <div class="panel-header-row">
+                        <h2><i class="fa-solid fa-list-check"></i> Eletivas Cadastradas</h2>
+                        <button id="btn-reset-demo" class="btn btn-outline btn-sm" title="Restaurar dados iniciais">
+                            <i class="fa-solid fa-rotate-left"></i> Restaurar Padrão
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Eletiva</th>
+                                    <th>Professor</th>
+                                    <th>Ocupação</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-table-body">
+                                <!-- Linhas via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Detalhes da Eletiva -->
+    <div id="detail-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div id="modal-body">
+                <!-- Conteúdo injetado via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
